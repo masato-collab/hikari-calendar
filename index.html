@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FDFCFB">
+
+  <title>Hikari Calendar 2026</title>
+  <meta name="description" content="FXトレーダー ひかりさんの2026年特典カレンダー。月ごとの格言とメモ機能付き。Rainbow Project Series.">
+
+  <!-- OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hikari Calendar 2026">
+  <meta property="og:description" content="ひかりさんの2026年特典カレンダー。月ごとの格言とメモ機能付き。">
+  <meta property="og:image" content="assets/og-image.svg">
+  <meta property="og:site_name" content="Hikari Calendar">
+  <meta property="og:locale" content="ja_JP">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hikari Calendar 2026">
+  <meta name="twitter:description" content="ひかりさんの2026年特典カレンダー。月ごとの格言とメモ機能付き。">
+  <meta name="twitter:image" content="assets/og-image.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-month="1">
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a class="logo" href="./" aria-label="Hikari Calendar 2026 トップへ">
+        <img src="assets/logo.svg" alt="" aria-hidden="true">
+        <span class="logo-title">Hikari Calendar</span>
+        <span class="logo-year">2026</span>
+      </a>
+      <nav class="header-actions" aria-label="メインナビゲーション">
+        <button id="btnToday" class="btn btn-ghost" type="button" aria-label="今月に戻る">
+          <span class="btn-label">今月に戻る</span>
+          <span aria-hidden="true" style="display:none">📅</span>
+        </button>
+        <button id="btnData" class="btn btn-ghost" type="button" aria-label="データ管理">
+          <span class="btn-label">データ管理</span>
+          <span aria-hidden="true" style="display:none">⚙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- Month navigation -->
+    <section class="month-nav" aria-label="月の切り替え">
+      <button id="btnPrev" class="month-nav-btn" type="button" aria-label="前の月">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <h1 class="month-title">
+        <span class="month-jp" id="monthTitleJP">2026年 1月</span>
+        <span class="month-en" id="monthTitleEN">January</span>
+      </h1>
+      <button id="btnNext" class="month-nav-btn" type="button" aria-label="次の月">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </section>
+
+    <nav class="month-dots" id="monthDots" aria-label="月の一覧"></nav>
+
+    <!-- Hero: image + quote -->
+    <section class="hero" id="heroCard" aria-label="今月のひかりさんと格言">
+      <div class="hero-image" id="heroImageWrap" aria-hidden="false">
+        <!-- image is injected by app.js -->
+      </div>
+      <article class="quote-card">
+        <div class="quote-label">今月の格言</div>
+        <p class="quote-body" id="quoteText">損小利大</p>
+        <p class="quote-reading" id="quoteReading">そんしょう・りだい</p>
+        <p class="quote-description" id="quoteDesc">損失は小さく抑え、利益は大きく伸ばす。</p>
+        <div class="quote-deco" aria-hidden="true">
+          <span class="quote-deco-dot"></span>
+          <span class="quote-deco-line"></span>
+          <span class="quote-deco-dot"></span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Calendar -->
+    <section class="calendar-card" id="calendarCard" aria-label="カレンダー">
+      <div class="weekday-row" id="weekdayRow" role="row"></div>
+      <div class="day-grid" id="dayGrid" role="grid" aria-label="日付"></div>
+    </section>
+
+  </main>
+
+  <!-- Memo modal -->
+  <div class="modal-overlay" id="memoModal" role="dialog" aria-modal="true" aria-labelledby="memoTitle" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="memoTitle">メモ</h2>
+        <button class="modal-close" id="memoClose" type="button" aria-label="閉じる">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label for="memoTextarea" class="visually-hidden" style="position:absolute;left:-9999px">メモ入力</label>
+        <textarea id="memoTextarea" class="memo-textarea" maxlength="500" placeholder="この日のメモを書く…"></textarea>
+        <div id="memoCounter" class="memo-counter" aria-live="polite">0 / 500</div>
+      </div>
+      <div class="modal-footer">
+        <button id="memoDelete" class="btn btn-danger" type="button" hidden>削除</button>
+        <button id="memoSave" class="btn btn-primary" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data modal -->
+  <div class="modal-overlay" id="dataModal" role="dialog" aria-modal="true" aria-labelledby="dataTitle" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="dataTitle">データ管理</h2>
+        <button class="modal-close" id="dataClose" type="button" aria-label="閉じる">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="data-note">
+          データは端末のブラウザ内(localStorage)に保存されます。他の端末と共有する場合は、エクスポートとインポートをご利用ください。
+        </div>
+
+        <div class="data-section">
+          <h3>データをエクスポート</h3>
+          <p>現在のメモをJSONファイルとして保存します。</p>
+          <div class="btn-row">
+            <button id="btnExport" class="btn btn-ghost" type="button">エクスポート</button>
+          </div>
+        </div>
+
+        <div class="data-section">
+          <h3>データをインポート</h3>
+          <p>JSONファイルからメモを復元します。現在のメモは置き換えられます。</p>
+          <div class="btn-row">
+            <button id="btnImport" class="btn btn-ghost" type="button">ファイルを選択</button>
+            <input id="importFile" type="file" accept="application/json,.json" hidden>
+          </div>
+        </div>
+
+        <div class="data-section">
+          <h3>全データを削除</h3>
+          <p>端末内に保存されたすべてのメモを削除します。この操作は取り消せません。</p>
+          <div class="btn-row">
+            <button id="btnClear" class="btn btn-danger" type="button">すべて削除</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer" role="contentinfo">
+    <p class="rainbow-tag">🌈 Rainbow Project Series</p>
+    <p>&copy; 2026 Hikari Calendar</p>
+  </footer>
+
+  <!-- Scripts (order matters) -->
+  <script src="js/quotes.js"></script>
+  <script src="js/holidays.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

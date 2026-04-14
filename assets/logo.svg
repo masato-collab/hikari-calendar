@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Hikari Calendar">
+  <defs>
+    <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"  stop-color="#FF6B6B"/>
+      <stop offset="16%" stop-color="#FFA94D"/>
+      <stop offset="33%" stop-color="#FFD43B"/>
+      <stop offset="50%" stop-color="#8CE99A"/>
+      <stop offset="66%" stop-color="#4DABF7"/>
+      <stop offset="83%" stop-color="#9775FA"/>
+      <stop offset="100%" stop-color="#F783AC"/>
+    </linearGradient>
+  </defs>
+  <!-- Rainbow arch -->
+  <path d="M 10 44 A 22 22 0 0 1 54 44" fill="none" stroke="url(#rainbow)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Sun / Hikari dot -->
+  <circle cx="32" cy="44" r="4.5" fill="#F6C445"/>
+  <!-- Calendar base hint -->
+  <rect x="14" y="46" width="36" height="3" rx="1.5" fill="#2D3142" opacity=".15"/>
+</svg>

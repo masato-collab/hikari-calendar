@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"  stop-color="#FDFCFB"/>
+      <stop offset="100%" stop-color="#FFF8ED"/>
+    </linearGradient>
+    <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"  stop-color="#FF6B6B"/>
+      <stop offset="16%" stop-color="#FFA94D"/>
+      <stop offset="33%" stop-color="#FFD43B"/>
+      <stop offset="50%" stop-color="#8CE99A"/>
+      <stop offset="66%" stop-color="#4DABF7"/>
+      <stop offset="83%" stop-color="#9775FA"/>
+      <stop offset="100%" stop-color="#F783AC"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Rainbow arch big -->
+  <path d="M 240 420 A 360 360 0 0 1 960 420" fill="none" stroke="url(#rainbow)" stroke-width="28" stroke-linecap="round" opacity=".9"/>
+  <circle cx="600" cy="420" r="26" fill="#F6C445"/>
+
+  <!-- Title -->
+  <text x="600" y="260" text-anchor="middle" font-family="'Inter','Noto Sans JP',sans-serif" font-weight="800" font-size="96" fill="#2D3142" letter-spacing="-1">Hikari Calendar</text>
+  <text x="600" y="320" text-anchor="middle" font-family="'Inter',sans-serif" font-weight="600" font-size="48" fill="#6C7086" letter-spacing="6">2026</text>
+
+  <!-- Bottom tag -->
+  <text x="600" y="560" text-anchor="middle" font-family="'Inter',sans-serif" font-weight="500" font-size="22" fill="#9CA3AF" letter-spacing="4">RAINBOW PROJECT SERIES</text>
+
+  <!-- Bottom rainbow line -->
+  <rect x="0" y="618" width="1200" height="4" fill="url(#rainbow)" opacity=".7"/>
+</svg>
